@@ -269,7 +269,7 @@ class ProductSubmitForm extends StatelessWidget {
                             key: ValueKey(dashProvider.selectedBrand?.sId),
                             initialValue: dashProvider.selectedBrand,
                             items: _sortedBrands,
-                            hintText: 'Select Brand',
+                            hintText: 'Select type of fabric',
                             displayItem: (Brand? brand) => brand?.name ?? '',
                             onChanged: (newValue) {
                               if (newValue != null) {
@@ -279,7 +279,7 @@ class ProductSubmitForm extends StatelessWidget {
                             },
                             validator: (value) {
                               if (value == null) {
-                                return 'Please brand';
+                                return 'Please type of fabric';
                               }
                               return null;
                             });

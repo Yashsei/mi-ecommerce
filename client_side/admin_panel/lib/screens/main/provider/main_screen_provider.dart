@@ -26,7 +26,7 @@ class MainScreenProvider extends ChangeNotifier {
       case 'SubCategory':
         selectedScreen = SubCategoryScreen();
         break;
-      case 'Brands':
+      case 'Type of fabric':
         selectedScreen = BrandScreen();
         break;
       case 'VariantType':

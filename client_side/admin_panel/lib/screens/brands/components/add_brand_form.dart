@@ -75,11 +75,11 @@ class BrandSubmitForm extends StatelessWidget {
                   Expanded(
                     child: CustomTextField(
                       controller: context.brandProvider.brandNameCtrl,
-                      labelText: 'Brand Name',
+                      labelText: 'type of fabric Name',
                       onSave: (val) {},
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'Please enter a brand name';
+                          return 'Please enter a type of fabric name';
                         }
                         return null;
                       },
@@ -138,7 +138,7 @@ void showBrandForm(BuildContext context, Brand? brand) {
       return AlertDialog(
         backgroundColor: bgColor,
         title: Center(
-            child: Text('Add Brand'.toUpperCase(),
+            child: Text('Add type of fabric'.toUpperCase(),
                 style: TextStyle(color: primaryColor))),
         content: BrandSubmitForm(
           brand: brand,

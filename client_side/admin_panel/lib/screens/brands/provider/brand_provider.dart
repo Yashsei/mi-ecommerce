@@ -28,8 +28,8 @@ class BrandProvider extends ChangeNotifier {
         'subcategoryId': selectedSubCategory?.sId
       };
 
-      final response =
-          await service.addItem(endpointUrl: 'brands', itemData: subCategory);
+      final response = await service.addItem(
+          endpointUrl: 'type of fabric', itemData: subCategory);
 
       if (response.isOk) {
         ApiResponse apiResponse = ApiResponse.fromJson(response.body, null);
@@ -38,12 +38,12 @@ class BrandProvider extends ChangeNotifier {
           clearFields();
 
           SnackBarHelper.showSuccessSnackBar(apiResponse.message);
-          log('brand added');
+          log('type of fabric added');
 
           _dataProvider.getAllBrands();
         } else {
           SnackBarHelper.showErrorSnackBar(
-              'Failed to add brand: ${apiResponse.message}');
+              'Failed to add type of fabric: ${apiResponse.message}');
         }
       } else {
         SnackBarHelper.showErrorSnackBar(
@@ -64,7 +64,7 @@ class BrandProvider extends ChangeNotifier {
       };
 
       final response = await service.updateItem(
-          endpointUrl: 'brands',
+          endpointUrl: 'type of fabric',
           itemId: brandForUpdate?.sId ?? '',
           itemData: subCategory);
 
@@ -75,12 +75,12 @@ class BrandProvider extends ChangeNotifier {
           clearFields();
 
           SnackBarHelper.showSuccessSnackBar(apiResponse.message);
-          log('brand updated');
+          log('type of fabric updated');
 
           _dataProvider.getAllBrands();
         } else {
           SnackBarHelper.showErrorSnackBar(
-              'Failed to update brand: ${apiResponse.message}');
+              'Failed to update type of fabric: ${apiResponse.message}');
         }
       } else {
         SnackBarHelper.showErrorSnackBar(
@@ -98,13 +98,14 @@ class BrandProvider extends ChangeNotifier {
   deleteBrand(Brand brand) async {
     try {
       Response response = await service.deleteItem(
-          endpointUrl: 'brands', itemId: brand.sId ?? '');
+          endpointUrl: 'type of fabric', itemId: brand.sId ?? '');
 
       if (response.isOk) {
         ApiResponse apiResponse = ApiResponse.fromJson(response.body, null);
 
         if (apiResponse.success == true) {
-          SnackBarHelper.showSuccessSnackBar('Brand deleted successfully!');
+          SnackBarHelper.showSuccessSnackBar(
+              'type of fabric deleted successfully!');
           _dataProvider.getAllBrands();
         }
       } else {

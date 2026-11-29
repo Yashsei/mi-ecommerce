@@ -38,7 +38,7 @@ class SideMenu extends StatelessWidget {
             },
           ),
           DrawerListTile(
-            title: "Brands",
+            title: "Type of fabric",
             svgSrc: "assets/icons/menu_doc.svg",
             press: () {
               context.mainScreenProvider.navigateToScreen('Brands');

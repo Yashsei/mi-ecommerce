@@ -30,7 +30,7 @@ class BrandScreen extends StatelessWidget {
                         children: [
                           Expanded(
                             child: Text(
-                              "My Brands",
+                              "My type of fabric",
                               style: Theme.of(context).textTheme.titleMedium,
                             ),
                           ),
@@ -45,7 +45,7 @@ class BrandScreen extends StatelessWidget {
                               showBrandForm(context, null);
                             },
                             icon: Icon(Icons.add),
-                            label: Text("Add Brand"),
+                            label: Text("Add type of fabric"),
                           ),
                           Gap(20),
                           IconButton(

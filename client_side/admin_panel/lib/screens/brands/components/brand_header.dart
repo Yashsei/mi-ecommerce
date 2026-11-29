@@ -14,7 +14,7 @@ class BrandHeader extends StatelessWidget {
     return Row(
       children: [
         Text(
-          "Brands",
+          "Type of fabric",
           style: Theme.of(context).textTheme.titleLarge,
         ),
         Spacer(flex: 2),
@@ -50,12 +50,12 @@ class ProfileCard extends StatelessWidget {
       child: Row(
         children: [
           Image.asset(
-            "assets/images/profile_pic.png",
+            "assets/images/profile.jpg",
             height: 38,
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: defaultPadding / 2),
-            child: Text("DrDisagree"),
+            child: Text("Rodrigo Gonzalez"),
           ),
           Icon(Icons.keyboard_arrow_down),
         ],

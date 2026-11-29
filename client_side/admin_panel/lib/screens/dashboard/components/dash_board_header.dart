@@ -50,12 +50,12 @@ class ProfileCard extends StatelessWidget {
       child: Row(
         children: [
           Image.asset(
-            "assets/images/profile_pic.png",
+            "assets/images/profile.jpg",
             height: 38,
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: defaultPadding / 2),
-            child: Text("DrDisagree"),
+            child: Text("Rodrigo Gonzalez"),
           ),
           Icon(Icons.keyboard_arrow_down),
         ],

@@ -31,7 +31,7 @@ class BrandListSection extends StatelessWidget {
               // minWidth: 600,
               columns: [
                 DataColumn(
-                  label: Text("Brands Name"),
+                  label: Text("Type of fabric Name"),
                 ),
                 DataColumn(
                   label: Text("Sub Category"),
