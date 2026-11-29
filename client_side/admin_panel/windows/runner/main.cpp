@@ -42,7 +42,7 @@ set_dart_entrypoint_arguments(std::move(command_line_arguments)
 FlutterWindow window(&run_loop, project);
 Win32Window::Point origin(100, 100);
 Win32Window::Size size(1200, 650);
-if (!window.CreateAndShow(L"NexaraCart", origin, size)) {
+if (!window.CreateAndShow(L"E-commerce Admin Panel", origin, size)) {
 return
 EXIT_FAILURE;
 }

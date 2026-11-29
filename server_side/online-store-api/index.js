@@ -10,6 +10,13 @@ const app = express();
 
 app.use(cors({ origin: "*" }));
 app.use(bodyParser.json());
+app.use(cors({ origin: "*" }));
+app.use(bodyParser.json());
+
+app.use((req, res, next) => {
+  console.log(req.method, req.url);
+  next();
+});
 
 //Static folder
 app.use("/image/products", express.static("public/products"));

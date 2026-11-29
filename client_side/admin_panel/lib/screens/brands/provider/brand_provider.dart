@@ -28,8 +28,8 @@ class BrandProvider extends ChangeNotifier {
         'subcategoryId': selectedSubCategory?.sId
       };
 
-      final response = await service.addItem(
-          endpointUrl: 'type of fabric', itemData: subCategory);
+      final response =
+          await service.addItem(endpointUrl: 'brands', itemData: subCategory);
 
       if (response.isOk) {
         ApiResponse apiResponse = ApiResponse.fromJson(response.body, null);
@@ -64,7 +64,7 @@ class BrandProvider extends ChangeNotifier {
       };
 
       final response = await service.updateItem(
-          endpointUrl: 'type of fabric',
+          endpointUrl: 'brands',
           itemId: brandForUpdate?.sId ?? '',
           itemData: subCategory);
 
@@ -98,7 +98,7 @@ class BrandProvider extends ChangeNotifier {
   deleteBrand(Brand brand) async {
     try {
       Response response = await service.deleteItem(
-          endpointUrl: 'type of fabric', itemId: brand.sId ?? '');
+          endpointUrl: 'brands', itemId: brand.sId ?? '');
 
       if (response.isOk) {
         ApiResponse apiResponse = ApiResponse.fromJson(response.body, null);
