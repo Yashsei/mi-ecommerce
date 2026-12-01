@@ -1,11 +1,12 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_app_ecommerce/screen/product_by_category_screen/product_by_category_screen.dart';
 import 'package:provider/provider.dart';
 
 import '../core/data/data_provider.dart';
 import '../screen/login_screen/provider/user_provider.dart';
-import '../screen/product_by_category_screen/provider/product_by_category_provider.dart';
+import '../screen/product_by_category_screen/provider/product_by_category_provider.dart'
 import '../screen/product_cart_screen/provider/cart_provider.dart';
-import '../screen/product_details_screen/provider/product_detail_provider.dart';
+import '../screen/product_details_screen/provider/product_details_provider.dart';
 import '../screen/product_favorite_screen/provider/favorite_provider.dart';
 import '../screen/profile_screen/provider/profile_provider.dart';
 

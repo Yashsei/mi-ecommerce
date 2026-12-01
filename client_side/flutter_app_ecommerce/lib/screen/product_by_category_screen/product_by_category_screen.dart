@@ -1,11 +1,11 @@
 import 'package:flutter/cupertino.dart';
 
-import '../../../core/data/data_provider.dart';
-import '../../../models/brand.dart';
-import '../../../models/category.dart';
-import '../../../models/product.dart';
-import '../../../models/sub_category.dart';
-import '../../../utility/constants.dart';
+import '../../core/data/data_provider.dart';
+import '../../models/brand.dart';
+import '../../models/category.dart';
+import '../../models/product.dart';
+import '../../models/sub_category.dart';
+import '../../utility/constants.dart';
 
 class ProductByCategoryProvider extends ChangeNotifier {
   final DataProvider _dataProvider;

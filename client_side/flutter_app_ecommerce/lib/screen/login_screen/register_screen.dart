@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nexara_cart/screen/auth_screen/login_screen.dart';
-import 'package:nexara_cart/utility/extensions.dart';
+import 'package:flutter_app_ecommerce/screen/login_screen/login_screen.dart';
+import 'package:flutter_app_ecommerce/utility/extensions.dart';
 
 import '../../utility/functions.dart';
 import '../../utility/snack_bar_helper.dart';
@@ -27,9 +27,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         context.userProvider.passwordController2.clear();
 
         Navigator.of(context).pushReplacement(
-          MaterialPageRoute(
-            builder: (context) => const LoginScreen(),
-          ),
+          MaterialPageRoute(builder: (context) => const LoginScreen()),
         );
       } else {
         SnackBarHelper.showErrorSnackBar(result);
@@ -58,10 +56,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               // welcome back, you've been missed!
               Text(
                 'Let\'s join nexara family!',
-                style: TextStyle(
-                  color: Colors.grey[700],
-                  fontSize: 16,
-                ),
+                style: TextStyle(color: Colors.grey[700], fontSize: 16),
               ),
 
               const SizedBox(height: 50),
@@ -94,10 +89,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               const SizedBox(height: 25),
 
               // sign in button
-              LoginButton(
-                onTap: signUserUp,
-                buttonText: 'Sign Up',
-              ),
+              LoginButton(onTap: signUserUp, buttonText: 'Sign Up'),
 
               const SizedBox(height: 50),
 
@@ -123,7 +115,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ),
                   ),
                 ],
-              )
+              ),
             ],
           ),
         ),
