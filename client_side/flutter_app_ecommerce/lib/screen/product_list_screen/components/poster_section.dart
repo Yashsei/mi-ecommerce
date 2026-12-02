@@ -120,45 +120,49 @@ class PosterSection extends StatelessWidget {
                             ),
                           ),
                         ),
-                        Flexible(
-                          flex: 4,
-                          fit: FlexFit.loose,
-                          child: Image.network(
-                            '$SERVER_URL${dataProvider.posters[index].imageUrl}',
-                            height: 125,
-                            fit: BoxFit.cover,
-                            alignment: Alignment.centerLeft,
-                            loadingBuilder:
-                                (
-                                  BuildContext context,
-                                  Widget child,
-                                  ImageChunkEvent? loadingProgress,
-                                ) {
-                                  if (loadingProgress == null) return child;
-                                  return Center(
-                                    child: CircularProgressIndicator(
-                                      value:
-                                          loadingProgress.expectedTotalBytes !=
-                                              null
-                                          ? loadingProgress
-                                                    .cumulativeBytesLoaded /
-                                                loadingProgress
-                                                    .expectedTotalBytes!
-                                          : null,
-                                    ),
-                                  );
-                                },
-                            errorBuilder:
-                                (
-                                  BuildContext context,
-                                  Object exception,
-                                  StackTrace? stackTrace,
-                                ) {
-                                  return const Icon(
-                                    Icons.error,
-                                    color: Colors.red,
-                                  );
-                                },
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Flexible(
+                            flex: 4,
+                            fit: FlexFit.loose,
+                            child: Image.network(
+                              '$SERVER_URL${dataProvider.posters[index].imageUrl}',
+                              height: 125,
+                              fit: BoxFit.cover,
+                              alignment: Alignment.centerLeft,
+                              loadingBuilder:
+                                  (
+                                    BuildContext context,
+                                    Widget child,
+                                    ImageChunkEvent? loadingProgress,
+                                  ) {
+                                    if (loadingProgress == null) return child;
+                                    return Center(
+                                      child: CircularProgressIndicator(
+                                        value:
+                                            loadingProgress
+                                                    .expectedTotalBytes !=
+                                                null
+                                            ? loadingProgress
+                                                      .cumulativeBytesLoaded /
+                                                  loadingProgress
+                                                      .expectedTotalBytes!
+                                            : null,
+                                      ),
+                                    );
+                                  },
+                              errorBuilder:
+                                  (
+                                    BuildContext context,
+                                    Object exception,
+                                    StackTrace? stackTrace,
+                                  ) {
+                                    return const Icon(
+                                      Icons.error,
+                                      color: Colors.red,
+                                    );
+                                  },
+                            ),
                           ),
                         ),
                       ],
