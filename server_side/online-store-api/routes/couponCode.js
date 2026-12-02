@@ -264,7 +264,7 @@ router.post(
         }
         if (
           coupon.applicableProduct &&
-          !product.proVariantId.includes(coupon.applicableProduct.toString())
+          coupon.applicableProduct.toString() !== product._id.toString()
         ) {
           return false;
         }

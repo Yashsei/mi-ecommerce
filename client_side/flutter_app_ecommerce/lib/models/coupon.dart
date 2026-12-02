@@ -7,26 +7,27 @@ class Coupon {
   String? endDate;
   String? status;
   String? applicableCategory;
-  Null applicableSubCategory;
-  Null applicableProduct;
+  String? applicableSubCategory;
+  String? applicableProduct;
   String? createdAt;
   String? updatedAt;
   int? iV;
 
-  Coupon(
-      {this.sId,
-      this.couponCode,
-      this.discountType,
-      this.discountAmount,
-      this.minimumPurchaseAmount,
-      this.endDate,
-      this.status,
-      this.applicableCategory,
-      this.applicableSubCategory,
-      this.applicableProduct,
-      this.createdAt,
-      this.updatedAt,
-      this.iV});
+  Coupon({
+    this.sId,
+    this.couponCode,
+    this.discountType,
+    this.discountAmount,
+    this.minimumPurchaseAmount,
+    this.endDate,
+    this.status,
+    this.applicableCategory,
+    this.applicableSubCategory,
+    this.applicableProduct,
+    this.createdAt,
+    this.updatedAt,
+    this.iV,
+  });
 
   Coupon.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
