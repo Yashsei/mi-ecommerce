@@ -1,94 +1,155 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_app_ecommerce/utility/extensions.dart';
+import 'package:provider/provider.dart';
 
-import '../../core/data/data_provider.dart';
 import '../../models/brand.dart';
 import '../../models/category.dart';
-import '../../models/product.dart';
 import '../../models/sub_category.dart';
+import '../../utility/app_color.dart';
 import '../../utility/constants.dart';
+import '../../widget/custom_dropdown.dart';
+import '../../widget/horizondal_list.dart';
+import '../../widget/multi_select_drop_down.dart';
+import '../../widget/product_grid_view.dart';
+import 'provider/product_by_category_provider.dart';
 
-class ProductByCategoryProvider extends ChangeNotifier {
-  final DataProvider _dataProvider;
-  Category? mySelectedCategory;
-  SubCategory? mySelectedSubCategory;
-  List<SubCategory> subCategories = [];
-  List<Brand> brands = [];
-  List<Brand> selectedBrands = [];
-  List<Product> filteredProduct = [];
+class ProductByCategoryScreen extends StatelessWidget {
+  final Category selectedCategory;
 
-  ProductByCategoryProvider(this._dataProvider);
+  const ProductByCategoryScreen({super.key, required this.selectedCategory});
 
-  filterInitialProductAndSubCategory(Category selectedCategory) {
-    mySelectedCategory = selectedCategory;
-    subCategories = _dataProvider.subCategories
-        .where((element) => element.categoryId?.sId == selectedCategory.sId)
-        .toList();
-    subCategories.insert(0, SubCategory(name: CATEGORY_ALL));
-    mySelectedSubCategory = subCategories[0];
-    filteredProduct = _dataProvider.products
-        .where((element) => element.proCategoryId?.sId == selectedCategory.sId)
-        .toList();
-    notifyListeners();
-  }
-
-  filterProductBySubCategory(SubCategory subCategory) {
-    mySelectedSubCategory = subCategory;
-
-    if (subCategory.name == CATEGORY_ALL) {
-      filteredProduct = _dataProvider.products
-          .where(
-            (element) => element.proCategoryId?.sId == mySelectedCategory?.sId,
-          )
-          .toList();
-      brands = [];
-    } else {
-      filteredProduct = _dataProvider.products
-          .where((element) => element.proSubCategoryId?.sId == subCategory.sId)
-          .toList();
-      brands = _dataProvider.brands
-          .where((element) => element.subcategoryId?.sId == subCategory.sId)
-          .toList();
-    }
-
-    notifyListeners();
-  }
-
-  void filterProductByBrand() {
-    if (selectedBrands.isEmpty) {
-      filteredProduct = _dataProvider.products
-          .where(
-            (element) =>
-                element.proSubCategoryId?.sId == mySelectedSubCategory?.sId,
-          )
-          .toList();
-    } else {
-      filteredProduct = _dataProvider.products
-          .where(
-            (product) =>
-                product.proSubCategoryId?.sId == mySelectedSubCategory?.sId &&
-                selectedBrands.any(
-                  (brand) => product.proBrandId?.sId == brand.sId,
-                ),
-          )
-          .toList();
-    }
-
-    notifyListeners();
-  }
-
-  void sortProducts({required bool ascending}) {
-    filteredProduct.sort((a, b) {
-      if (ascending) {
-        return a.price!.compareTo(b.price ?? 0);
-      } else {
-        return b.price!.compareTo(a.price ?? 0);
-      }
+  @override
+  Widget build(BuildContext context) {
+    Future.delayed(Duration.zero, () {
+      context.productByCategoryProvider.filterInitialProductAndSubCategory(
+        selectedCategory,
+      );
     });
 
-    notifyListeners();
-  }
+    return Scaffold(
+      body: CustomScrollView(
+        clipBehavior: Clip.none,
+        slivers: [
+          SliverAppBar(
+            backgroundColor: Theme.of(context).colorScheme.surface,
+            surfaceTintColor: Theme.of(context).colorScheme.surface,
+            floating: true,
+            snap: true,
+            title: Text(
+              "${selectedCategory.name}",
+              style: const TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: AppColor.darkAccent,
+              ),
+            ),
+            expandedHeight: 190.0,
+            flexibleSpace: LayoutBuilder(
+              builder: (context, constraints) {
+                var top = constraints.biggest.height;
 
-  void updateUI() {
-    notifyListeners();
+                return Stack(
+                  children: [
+                    Positioned(
+                      top: top - 145,
+                      left: 0,
+                      right: 0,
+                      child: Column(
+                        children: [
+                          Consumer<ProductByCategoryProvider>(
+                            builder: (context, proByCatProvider, child) {
+                              return Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 10,
+                                  horizontal: 20,
+                                ),
+                                child: HorizontalList(
+                                  items: proByCatProvider.subCategories,
+                                  itemToString: (SubCategory? val) =>
+                                      val?.name ?? '',
+                                  selected:
+                                      proByCatProvider.mySelectedSubCategory,
+                                  onSelect: (val) {
+                                    if (val != null) {
+                                      context.productByCategoryProvider
+                                          .filterProductBySubCategory(val);
+                                    }
+                                  },
+                                ),
+                              );
+                            },
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: CustomDropdown<String>(
+                                    hintText: 'Sort By Price',
+                                    items: const [
+                                      SORT_PRICE_LOW_TO_HIGH,
+                                      SORT_PRICE_HIGH_TO_LOW,
+                                    ],
+                                    onChanged: (val) {
+                                      if (val == SORT_PRICE_LOW_TO_HIGH) {
+                                        context.productByCategoryProvider
+                                            .sortProducts(ascending: true);
+                                      } else {
+                                        context.productByCategoryProvider
+                                            .sortProducts(ascending: false);
+                                      }
+                                    },
+                                    displayItem: (val) => val,
+                                    bgColor: Colors.blueGrey[50]!,
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Consumer<ProductByCategoryProvider>(
+                                    builder:
+                                        (context, proByCatProvider, child) {
+                                          return MultiSelectDropDown<Brand>(
+                                            hintText: 'Filter By Brands',
+                                            items: proByCatProvider.brands,
+                                            onSelectionChanged: (val) {
+                                              proByCatProvider.selectedBrands =
+                                                  val;
+                                              context.productByCategoryProvider
+                                                  .filterProductByBrand();
+                                              proByCatProvider.updateUI();
+                                            },
+                                            displayItem: (val) =>
+                                                val.name ?? '',
+                                            selectedItems:
+                                                proByCatProvider.selectedBrands,
+                                          );
+                                        },
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+            sliver: SliverToBoxAdapter(
+              child: Consumer<ProductByCategoryProvider>(
+                builder: (context, proByCaProvider, child) {
+                  return ProductGridView(
+                    items: proByCaProvider.filteredProduct,
+                  );
+                },
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

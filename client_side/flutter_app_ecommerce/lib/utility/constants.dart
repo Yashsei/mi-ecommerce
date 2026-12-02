@@ -1,11 +1,9 @@
 // If you want to test the app on your physical device then
 // open command prompt and run ipconfig, then copy the IP address
 // which looks something like this 192.168.0.XX and paste in MAIN_URL
-// for virtual emulators you should use https://localhost:8080 instead
-// TODO: change according to yours
-const SERVER_URL = 'http://localhost:8080';
-const ONESIGNAL_APP_ID = 'YOUR_ONE_SIGNAL_APP_ID';
-const CURRENCY_SYMBOL = "৳";
+const SERVER_URL = 'http://10.64.131.179:3000';
+const ONESIGNAL_APP_ID = 'pendiente';
+const CURRENCY_SYMBOL = "\$";
 
 // preference keys, no need to change
 const FAVORITE_PRODUCT_BOX = 'FAVORITE_PRODUCT_BOX';

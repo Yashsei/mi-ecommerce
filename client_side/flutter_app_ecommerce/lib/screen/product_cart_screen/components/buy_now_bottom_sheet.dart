@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_app_ecommerce/utility/functions.dart';
+import 'package:flutter_app_ecommerce/widget/complete_order_button.dart';
 import 'package:provider/provider.dart';
 
 import '../../../utility/constants.dart';
 import '../../../utility/extensions.dart';
 import '../../../utility/snack_bar_helper.dart';
-import '../../../widget/complete_order_button.dart';
 import '../../../widget/custom_dropdown.dart';
 import '../../../widget/custom_text_field.dart';
 import '../provider/cart_provider.dart';

@@ -15,24 +15,27 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
+  bool _obscurePassword = true;
+  bool _obscureConfirmPassword = true;
+
   signUserUp() async {
     showLoadingDialog(context);
 
-    await context.userProvider.register().then((result) {
+    final result = await context.userProvider.register();
+
+    if (!mounted) return;
+
+    Navigator.pop(context);
+
+    if (result == null) {
+      context.userProvider.emailController.clear();
+      context.userProvider.passwordController.clear();
+      context.userProvider.passwordController2.clear();
+
       Navigator.pop(context);
-
-      if (result == null) {
-        context.userProvider.emailController.clear();
-        context.userProvider.passwordController.clear();
-        context.userProvider.passwordController2.clear();
-
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (context) => const LoginScreen()),
-        );
-      } else {
-        SnackBarHelper.showErrorSnackBar(result);
-      }
-    });
+    } else {
+      SnackBarHelper.showErrorSnackBar(result);
+    }
   }
 
   @override
@@ -41,82 +44,110 @@ class _RegisterScreenState extends State<RegisterScreen> {
       backgroundColor: Colors.grey[300],
       body: SafeArea(
         child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              // logo
-              const Icon(
-                Icons.ac_unit_rounded,
-                size: 100,
-                color: Colors.black87,
-              ),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                // logo
+                const Icon(
+                  Icons.ac_unit_rounded,
+                  size: 100,
+                  color: Colors.black87,
+                ),
 
-              const SizedBox(height: 25),
+                const SizedBox(height: 25),
 
-              // welcome back, you've been missed!
-              Text(
-                'Let\'s join nexara family!',
-                style: TextStyle(color: Colors.grey[700], fontSize: 16),
-              ),
+                // welcome back, you've been missed!
+                Text(
+                  'Let\'s join to the family!',
+                  style: TextStyle(color: Colors.grey[700], fontSize: 16),
+                ),
 
-              const SizedBox(height: 50),
+                const SizedBox(height: 50),
 
-              // username textfield
-              LoginTextField(
-                controller: context.userProvider.emailController,
-                hintText: 'Email',
-                obscureText: false,
-              ),
+                // username textfield
+                LoginTextField(
+                  controller: context.userProvider.emailController,
+                  hintText: 'Email',
+                  obscureText: false,
+                ),
 
-              const SizedBox(height: 10),
+                const SizedBox(height: 10),
 
-              // password textfield
-              LoginTextField(
-                controller: context.userProvider.passwordController,
-                hintText: 'Password',
-                obscureText: true,
-              ),
-
-              const SizedBox(height: 10),
-
-              // confirm password textfield
-              LoginTextField(
-                controller: context.userProvider.passwordController2,
-                hintText: 'Confirm Password',
-                obscureText: true,
-              ),
-
-              const SizedBox(height: 25),
-
-              // sign in button
-              LoginButton(onTap: signUserUp, buttonText: 'Sign Up'),
-
-              const SizedBox(height: 50),
-
-              // not a member? register now
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    'Already have an account?',
-                    style: TextStyle(color: Colors.grey[700]),
-                  ),
-                  const SizedBox(width: 4),
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.pop(context);
+                // password textfield
+                LoginTextField(
+                  controller: context.userProvider.passwordController,
+                  hintText: 'Password',
+                  obscureText: _obscurePassword,
+                  prefixIcon: const Icon(Icons.lock_clock_rounded),
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      _obscurePassword
+                          ? Icons.visibility_outlined
+                          : Icons.visibility_off_outlined,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        _obscurePassword = !_obscurePassword;
+                      });
                     },
-                    child: const Text(
-                      'Login now',
-                      style: TextStyle(
-                        color: Colors.blue,
-                        fontWeight: FontWeight.bold,
+                  ),
+                ),
+
+                const SizedBox(height: 10),
+
+                // confirm password textfield
+                LoginTextField(
+                  controller: context.userProvider.passwordController2,
+                  hintText: 'Confirm Password',
+                  obscureText: _obscureConfirmPassword,
+                  prefixIcon: const Icon(Icons.lock_clock_rounded),
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      _obscureConfirmPassword
+                          ? Icons.visibility_outlined
+                          : Icons.visibility_off_outlined,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        _obscureConfirmPassword = !_obscureConfirmPassword;
+                      });
+                    },
+                  ),
+                ),
+
+                const SizedBox(height: 25),
+
+                // sign in button
+                LoginButton(onTap: signUserUp, buttonText: 'Sign Up'),
+
+                const SizedBox(height: 50),
+
+                // not a member? register now
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      'Already have an account?',
+                      style: TextStyle(color: Colors.grey[700]),
+                    ),
+                    const SizedBox(width: 4),
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.pop(context);
+                      },
+                      child: const Text(
+                        'Login now',
+                        style: TextStyle(
+                          color: Colors.blue,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ],
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),

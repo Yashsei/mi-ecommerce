@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nexara_cart/utility/constants.dart';
+import 'package:flutter_app_ecommerce/utility/constants.dart';
 
 import '../../../models/category.dart';
 import '../../../utility/animation/open_container_wrapper.dart';
@@ -9,10 +9,7 @@ import '../../product_by_category_screen/product_by_category_screen.dart';
 class CategorySelector extends StatelessWidget {
   final List<Category> categories;
 
-  const CategorySelector({
-    super.key,
-    required this.categories,
-  });
+  const CategorySelector({super.key, required this.categories});
 
   @override
   Widget build(BuildContext context) {
@@ -27,8 +24,9 @@ class CategorySelector extends StatelessWidget {
           return Container(
             margin: const EdgeInsets.only(right: 12, top: 1, bottom: 1),
             child: OpenContainerWrapper(
-              nextScreen:
-                  ProductByCategoryScreen(selectedCategory: categories[index]),
+              nextScreen: ProductByCategoryScreen(
+                selectedCategory: categories[index],
+              ),
               child: Container(
                 margin: const EdgeInsets.symmetric(horizontal: 6),
                 padding: const EdgeInsets.symmetric(vertical: 10),
@@ -57,8 +55,9 @@ class CategorySelector extends StatelessWidget {
                     Text(
                       category.name ?? '',
                       style: TextStyle(
-                        color:
-                            category.isSelected ? Colors.white : Colors.black,
+                        color: category.isSelected
+                            ? Colors.white
+                            : Colors.black,
                         fontSize: 12,
                       ),
                       overflow: TextOverflow.ellipsis,
