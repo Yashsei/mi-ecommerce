@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_app_ecommerce/screen/product_details_screen/product_details_screen.dart';
 import 'package:flutter_app_ecommerce/utility/constants.dart';
 import 'package:provider/provider.dart';
 
@@ -66,7 +67,40 @@ class PosterSection extends StatelessWidget {
                                 ),
                                 const SizedBox(height: 8),
                                 ElevatedButton(
-                                  onPressed: () {},
+                                  onPressed: () {
+                                    final posterName = dataProvider
+                                        .posters[index]
+                                        .posterName
+                                        ?.trim()
+                                        .toLowerCase();
+
+                                    final matches = dataProvider.products.where(
+                                      (p) =>
+                                          p.name?.trim().toLowerCase() ==
+                                          posterName,
+                                    );
+
+                                    if (matches.isEmpty) {
+                                      ScaffoldMessenger.of(
+                                        context,
+                                      ).showSnackBar(
+                                        const SnackBar(
+                                          content: Text(
+                                            'No hay un producto con ese nombre',
+                                          ),
+                                        ),
+                                      );
+                                      return;
+                                    }
+
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (_) =>
+                                            ProductDetailScreen(matches.first),
+                                      ),
+                                    );
+                                  },
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: Colors.white,
                                     elevation: 0,
