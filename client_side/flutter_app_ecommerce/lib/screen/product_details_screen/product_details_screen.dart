@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_app_ecommerce/screen/home_screen.dart';
 import 'package:flutter_app_ecommerce/utility/extensions.dart';
 import 'package:flutter_app_ecommerce/utility/functions.dart';
 import 'package:provider/provider.dart';
@@ -163,6 +164,14 @@ class ProductDetailScreen extends StatelessWidget {
                                 ? () {
                                     context.productDetailProvider.addToCart(
                                       product,
+                                    );
+                                    Navigator.pop(context);
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            const HomeScreen(),
+                                      ),
                                     );
                                   }
                                 : null,

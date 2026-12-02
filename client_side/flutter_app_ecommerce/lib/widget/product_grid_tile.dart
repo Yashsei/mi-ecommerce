@@ -53,32 +53,13 @@ class ProductGridTile extends StatelessWidget {
                 ),
               ),
             ),
-            Consumer<FavoriteProvider>(
-              builder: (context, favoriteProvider, child) {
-                return IconButton(
-                  icon: Icon(
-                    Icons.favorite,
-                    color:
-                        favoriteProvider.checkIsItemFavorite(product.sId ?? '')
-                        ? Colors.red
-                        : const Color(0xFFA0A3A6),
-                  ),
-                  onPressed: () {
-                    context.favoriteProvider.updateToFavoriteList(
-                      product.sId ?? '',
-                    );
-                  },
-                );
-              },
-            ),
           ],
         ),
       ),
       footer: Padding(
         padding: const EdgeInsets.all(8.0),
         child: Container(
-          padding: const EdgeInsets.all(10),
-          height: 70,
+          padding: const EdgeInsets.fromLTRB(10, 8, 4, 8),
           decoration: const BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.only(
@@ -89,7 +70,7 @@ class ProductGridTile extends StatelessWidget {
             ),
           ),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
@@ -102,37 +83,66 @@ class ProductGridTile extends StatelessWidget {
                   fontSize: 12,
                 ),
               ),
-              const SizedBox(height: 5),
+              const SizedBox(height: 4),
               Row(
                 children: [
-                  Flexible(
-                    child: Text(
-                      product.offerPrice != 0
-                          ? formatCurrency(context, product.offerPrice)
-                          : formatCurrency(context, product.price),
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w500,
-                        color: Colors.black,
-                        fontSize: 14,
-                      ),
-                      overflow: TextOverflow.ellipsis,
+                  Expanded(
+                    child: Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            product.offerPrice != 0
+                                ? formatCurrency(context, product.offerPrice)
+                                : formatCurrency(context, product.price),
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w500,
+                              color: Colors.black,
+                              fontSize: 14,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const SizedBox(width: 3),
+                        if (product.offerPrice != null &&
+                            product.offerPrice != product.price)
+                          Flexible(
+                            child: Text(
+                              formatCurrency(context, product.price),
+                              style: const TextStyle(
+                                decoration: TextDecoration.lineThrough,
+                                color: Colors.grey,
+                                fontWeight: FontWeight.w500,
+                                fontSize: 12,
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                      ],
                     ),
                   ),
-                  const SizedBox(width: 3),
-                  if (product.offerPrice != null &&
-                      product.offerPrice != product.price)
-                    Flexible(
-                      child: Text(
-                        formatCurrency(context, product.price),
-                        style: const TextStyle(
-                          decoration: TextDecoration.lineThrough,
-                          color: Colors.grey,
-                          fontWeight: FontWeight.w500,
-                          fontSize: 12,
+                  Consumer<FavoriteProvider>(
+                    builder: (context, favoriteProvider, child) {
+                      return IconButton(
+                        padding: EdgeInsets.zero,
+                        constraints: const BoxConstraints(),
+                        iconSize: 24,
+                        icon: Icon(
+                          Icons.favorite,
+                          color:
+                              favoriteProvider.checkIsItemFavorite(
+                                product.sId ?? '',
+                              )
+                              ? Colors.red
+                              : const Color(0xFFA0A3A6),
                         ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
+                        onPressed: () {
+                          context.favoriteProvider.updateToFavoriteList(
+                            product.sId ?? '',
+                          );
+                        },
+                      );
+                    },
+                  ),
                 ],
               ),
             ],

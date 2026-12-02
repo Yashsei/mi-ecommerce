@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_app_ecommerce/screen/home_screen.dart';
+import 'package:flutter_app_ecommerce/screen/login_screen/login_screen.dart';
 import 'package:flutter_app_ecommerce/screen/my_order_screen/my_order_screen.dart';
 import 'package:flutter_app_ecommerce/screen/product_cart_screen/cart_screen.dart';
 import 'package:flutter_app_ecommerce/screen/product_favorite_screen/favorite_screen.dart';
 import 'package:flutter_app_ecommerce/screen/profile_screen/profile_screen.dart';
+import 'package:flutter_app_ecommerce/utility/app_color.dart';
+import 'package:flutter_app_ecommerce/utility/extensions.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:provider/provider.dart';
 
@@ -113,6 +118,24 @@ class ProductListScreen extends StatelessWidget {
                   ),
                 );
               },
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColor.darkAccent,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 30,
+                  vertical: 14,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(30),
+                ),
+              ),
+              onPressed: () {
+                context.userProvider.logOutUser();
+                Get.offAll(const LoginScreen());
+              },
+              child: const Text('Logout', style: TextStyle(fontSize: 18)),
             ),
           ],
         ),

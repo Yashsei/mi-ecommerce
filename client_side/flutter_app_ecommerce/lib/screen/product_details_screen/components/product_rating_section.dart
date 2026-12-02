@@ -14,7 +14,7 @@ class ProductRatingSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         RatingBar.builder(
-          initialRating: 3.2,
+          initialRating: 3.8,
           direction: Axis.horizontal,
           itemBuilder: (_, __) =>
               const FaIcon(FontAwesomeIcons.solidStar, color: Colors.amber),
