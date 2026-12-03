@@ -9,6 +9,10 @@ import 'components/login_button.dart';
 import 'components/login_textfield.dart';
 import 'components/square_tile.dart';
 
+import 'dart:async';
+
+import 'package:supabase_flutter/supabase_flutter.dart' hide User;
+
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -18,6 +22,7 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   bool _obscurePassword = true;
+  bool _handlingGoogle = false;
   signUserIn() async {
     showLoadingDialog(context);
 
@@ -40,10 +45,55 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
+  StreamSubscription<AuthState>? _authSub;
   @override
   void initState() {
     super.initState();
-    checkServerConnectivity();
+    _authSub = Supabase.instance.client.auth.onAuthStateChange.listen((
+      data,
+    ) async {
+      final session = data.session;
+      if (data.event == AuthChangeEvent.signedIn &&
+          session != null &&
+          !_handlingGoogle) {
+        _handlingGoogle = true;
+        showLoadingDialog(context);
+
+        final result = await context.userProvider.loginWithGoogleSession(
+          session.accessToken,
+        );
+
+        if (!mounted) return;
+        Navigator.pop(context);
+
+        if (result == null) {
+          Navigator.of(context).pushReplacement(
+            MaterialPageRoute(builder: (context) => const HomeScreen()),
+          );
+        } else {
+          SnackBarHelper.showErrorSnackBar(result);
+          await Supabase.instance.client.auth.signOut();
+          _handlingGoogle = false;
+        }
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _authSub?.cancel();
+    super.dispose();
+  }
+
+  Future<void> signInWithGoogle() async {
+    try {
+      await Supabase.instance.client.auth.signInWithOAuth(
+        OAuthProvider.google,
+        redirectTo: 'io.supabase.miecommerce://login-callback/',
+      );
+    } catch (e) {
+      SnackBarHelper.showErrorSnackBar('No se pudo iniciar con Google: $e');
+    }
   }
 
   @override
@@ -141,14 +191,17 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 const SizedBox(height: 50),
 
-                const Row(
+                Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    SquareTile(imagePath: 'assets/images/google.png'),
+                    SquareTile(
+                      imagePath: 'assets/images/google.png',
+                      onTap: signInWithGoogle,
+                    ),
 
-                    SizedBox(width: 25),
+                    const SizedBox(width: 25),
 
-                    SquareTile(imagePath: 'assets/images/apple.png'),
+                    const SquareTile(imagePath: 'assets/images/apple.png'),
                   ],
                 ),
 

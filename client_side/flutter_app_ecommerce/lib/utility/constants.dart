@@ -31,3 +31,6 @@ const ORDER_STATUS_PROCESSING = 'Processing';
 const ORDER_STATUS_SHIPPED = 'Shipped';
 const ORDER_STATUS_DELIVERED = 'Delivered';
 const ORDER_STATUS_CANCELLED = 'Cancelled';
+
+const SUPABASE_URL = 'https://hpwzgpzibpljavwhwdut.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable__PmYP3KT4Kql_erUdolEDg_Xj-HSQHQ';

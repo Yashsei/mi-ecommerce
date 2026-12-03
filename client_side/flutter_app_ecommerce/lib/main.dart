@@ -22,8 +22,15 @@ import 'screen/profile_screen/provider/profile_provider.dart';
 import 'utility/app_theme.dart';
 import 'utility/extensions.dart';
 
+import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  await Supabase.initialize(
+    url: SUPABASE_URL,
+    publishableKey: SUPABASE_ANON_KEY,
+  );
 
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(

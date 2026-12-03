@@ -14,6 +14,8 @@ import '../../../utility/constants.dart';
 import '../../../utility/functions.dart';
 import '../login_screen.dart';
 
+import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
+
 class UserProvider extends ChangeNotifier {
   HttpService service = HttpService();
   final DataProvider _dataProvider;
@@ -61,6 +63,32 @@ class UserProvider extends ChangeNotifier {
       } else {
         return 'Error: ${response.body?['message'] ?? response.statusText}';
       }
+    } catch (e) {
+      log(e.toString());
+      return 'An error occurred: $e';
+    }
+  }
+
+  Future<String?> loginWithGoogleSession(String accessToken) async {
+    try {
+      final response = await service.addItem(
+        endpointUrl: 'users/google',
+        itemData: {'accessToken': accessToken},
+      );
+
+      if (response.isOk) {
+        final ApiResponse<User> apiResponse = ApiResponse<User>.fromJson(
+          response.body,
+          (json) => User.fromJson(json as Map<String, dynamic>),
+        );
+
+        if (apiResponse.success == true) {
+          await saveLoginInfo(apiResponse.data);
+          return null;
+        }
+        return 'Failed to login: ${apiResponse.message}';
+      }
+      return 'Error: ${response.body?['message'] ?? response.statusText}';
     } catch (e) {
       log(e.toString());
       return 'An error occurred: $e';
@@ -121,6 +149,7 @@ class UserProvider extends ChangeNotifier {
   }
 
   logOutUser() {
+    Supabase.instance.client.auth.signOut();
     box.remove(USER_INFO_BOX);
     Get.offAll(const LoginScreen());
   }

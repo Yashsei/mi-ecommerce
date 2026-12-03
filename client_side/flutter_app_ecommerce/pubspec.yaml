@@ -49,6 +49,7 @@ dependencies:
   email_validator: ^3.0.0
   google_sign_in: ^6.2.2
   intl: ^0.20.3
+  supabase_flutter: ^2.18.3
 
 dev_dependencies:
   flutter_test:

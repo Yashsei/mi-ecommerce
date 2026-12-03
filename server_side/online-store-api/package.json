@@ -11,7 +11,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "axios":"^1.6.8",
+    "axios": "^1.6.8",
     "bcryptjs": "^3.0.3",
     "body-parser": "^2.4.0",
     "cors": "^2.8.6",
@@ -21,6 +21,7 @@
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^8.24.10",
     "multer": "^2.5.0",
+    "node-fetch": "^2.7.0",
     "nodemon": "^3.1.14",
     "onesignal-node": "^3.4.0",
     "stripe": "^23.1.0"

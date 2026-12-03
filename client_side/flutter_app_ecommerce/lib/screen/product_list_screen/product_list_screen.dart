@@ -37,9 +37,7 @@ class ProductListScreen extends StatelessWidget {
           padding: EdgeInsets.zero,
           children: [
             DrawerHeader(
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.primary,
-              ),
+              decoration: const BoxDecoration(color: AppColor.darkAccent),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.end,
@@ -71,9 +69,10 @@ class ProductListScreen extends StatelessWidget {
                 ],
               ),
             ),
+            const Divider(),
             ListTile(
               leading: const Icon(Icons.home_outlined),
-              title: const Text('Inicio'),
+              title: const Text('Home'),
               onTap: () {
                 Navigator.pop(context);
                 Navigator.push(
@@ -82,9 +81,10 @@ class ProductListScreen extends StatelessWidget {
                 );
               },
             ),
+            const Divider(),
             ListTile(
               leading: const Icon(Icons.shopping_bag_outlined),
-              title: const Text('Mis pedidos'),
+              title: const Text('Mis orders'),
               onTap: () {
                 Navigator.pop(context);
                 Navigator.push(
@@ -95,6 +95,7 @@ class ProductListScreen extends StatelessWidget {
                 );
               },
             ),
+            const Divider(),
             ListTile(
               leading: const Icon(Icons.shopping_cart_outlined),
               title: const Text('My Cart'),
@@ -106,6 +107,7 @@ class ProductListScreen extends StatelessWidget {
                 );
               },
             ),
+            const Divider(),
             ListTile(
               leading: const Icon(Icons.favorite_border_outlined),
               title: const Text('Favorite'),
@@ -119,23 +121,29 @@ class ProductListScreen extends StatelessWidget {
                 );
               },
             ),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColor.darkAccent,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 30,
-                  vertical: 14,
-                ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(30),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              child: Align(
+                alignment: Alignment.bottomLeft,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColor.darkAccent,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 30,
+                      vertical: 14,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(30),
+                    ),
+                  ),
+                  onPressed: () {
+                    context.userProvider.logOutUser();
+                    Get.offAll(const LoginScreen());
+                  },
+                  child: const Text('Logout', style: TextStyle(fontSize: 18)),
                 ),
               ),
-              onPressed: () {
-                context.userProvider.logOutUser();
-                Get.offAll(const LoginScreen());
-              },
-              child: const Text('Logout', style: TextStyle(fontSize: 18)),
             ),
           ],
         ),
