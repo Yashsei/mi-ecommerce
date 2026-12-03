@@ -140,7 +140,6 @@ Archivo `.env` del servidor (usa `.env.example` como plantilla; **nunca subas el
 ## Créditos
 
 - El proyecto sigue el curso en video **Flutter ECommerce App with Admin Panel**, del canal Rapid Flutter, que sirve de base para la arquitectura (API en Node.js/MongoDB, panel y app en Flutter).
-- Como referencia de consulta se usó [NexaraCart](https://github.com/Mahmud0808/NexaraCart), una implementación pública del mismo curso.
 - Adaptaciones propias: catálogo de bolsas con tipos de tela y variantes de color, ajustes de interfaz e inicio de sesión con Google mediante Supabase.
 
 ## Autor
