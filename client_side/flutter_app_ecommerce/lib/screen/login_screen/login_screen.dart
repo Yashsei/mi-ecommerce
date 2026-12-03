@@ -96,6 +96,19 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
+  Future<void> signInWithFacebook() async {
+    try {
+      await Supabase.instance.client.auth.signInWithOAuth(
+        OAuthProvider.facebook,
+        redirectTo: 'io.supabase.miecommerce://login-callback/',
+        authScreenLaunchMode: LaunchMode.externalApplication,
+      );
+    } catch (e) {
+      if (!mounted) return;
+      SnackBarHelper.showErrorSnackBar('No se pudo iniciar con Facebook: $e');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -201,7 +214,15 @@ class _LoginScreenState extends State<LoginScreen> {
 
                     const SizedBox(width: 25),
 
-                    const SquareTile(imagePath: 'assets/images/apple.png'),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SquareTile(
+                          imagePath: 'assets/images/face.png',
+                          onTap: signInWithFacebook,
+                        ),
+                      ],
+                    ),
                   ],
                 ),
 

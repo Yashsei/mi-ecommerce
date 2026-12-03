@@ -71,7 +71,7 @@ router.post(
       if (!response.ok) {
         return res.status(401).json({
           success: false,
-          message: "Invalid or expired Google session.",
+          message: "Invalid or expired session.",
         });
       }
 
@@ -81,7 +81,7 @@ router.post(
       if (!email || !supaUser.email_confirmed_at) {
         return res
           .status(401)
-          .json({ success: false, message: "Google email not verified." });
+          .json({ success: false, message: "Email is not verified." });
       }
 
       // Busca al usuario por correo o lo crea
