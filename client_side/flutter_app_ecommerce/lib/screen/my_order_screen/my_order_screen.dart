@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_app_ecommerce/screen/home_screen.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 
@@ -17,30 +18,35 @@ class MyOrderScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    context.dataProvider
-        .getAllOrderByUser(context.userProvider.getLoginUsr()?.sId);
+    context.dataProvider.getAllOrderByUser(
+      context.userProvider.getLoginUsr()?.sId,
+    );
 
     return Scaffold(
       appBar: PreferredSize(
-        preferredSize: const Size(
-          double.infinity,
-          56.0,
-        ),
+        preferredSize: const Size(double.infinity, 56.0),
         child: ClipRRect(
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
             child: AppBar(
-              leading: const Icon(
-                Icons.arrow_back,
-                color: Colors.black,
+              leading: IconButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const HomeScreen()),
+                  );
+                },
+                icon: const Icon(Icons.arrow_back, color: Colors.black),
               ),
               elevation: 0.0,
               title: const Text(
                 "Order History",
                 style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: AppColor.darkAccent),
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: AppColor.darkAccent,
+                ),
               ),
               backgroundColor: Colors.black.withOpacity(0),
             ),

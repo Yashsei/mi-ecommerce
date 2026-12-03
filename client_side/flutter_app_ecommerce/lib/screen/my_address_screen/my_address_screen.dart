@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_app_ecommerce/screen/home_screen.dart';
 
 import '../../utility/app_color.dart';
 import '../../utility/extensions.dart';
@@ -14,25 +15,29 @@ class MyAddressPage extends StatelessWidget {
     context.profileProvider.retrieveSavedAddress();
     return Scaffold(
       appBar: PreferredSize(
-        preferredSize: const Size(
-          double.infinity,
-          56.0,
-        ),
+        preferredSize: const Size(double.infinity, 56.0),
         child: ClipRRect(
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
             child: AppBar(
-              leading: const Icon(
-                Icons.arrow_back,
-                color: Colors.black,
+              leading: IconButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const HomeScreen()),
+                  );
+                },
+                icon: const Icon(Icons.arrow_back, color: Colors.black),
               ),
               elevation: 0.0,
               title: const Text(
                 "Shipping Address",
                 style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: AppColor.darkAccent),
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: AppColor.darkAccent,
+                ),
               ),
               backgroundColor: Colors.black.withOpacity(0),
             ),
@@ -53,7 +58,8 @@ class MyAddressPage extends StatelessWidget {
                   Card(
                     elevation: 4,
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12)),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                     surfaceTintColor: Colors.white,
                     child: Padding(
                       padding: const EdgeInsets.all(20),
@@ -99,7 +105,8 @@ class MyAddressPage extends StatelessWidget {
                                   onSave: (value) {},
                                   inputType: TextInputType.number,
                                   controller: context
-                                      .profileProvider.postalCodeController,
+                                      .profileProvider
+                                      .postalCodeController,
                                   validator: (value) => value!.isEmpty
                                       ? 'Please enter a code'
                                       : null,
@@ -130,9 +137,12 @@ class MyAddressPage extends StatelessWidget {
                         backgroundColor: AppColor.darkAccent,
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 40, vertical: 16),
+                          horizontal: 40,
+                          vertical: 16,
+                        ),
                         shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(30)),
+                          borderRadius: BorderRadius.circular(30),
+                        ),
                       ),
                       onPressed: () {
                         if (context.profileProvider.addressFormKey.currentState!
@@ -140,8 +150,10 @@ class MyAddressPage extends StatelessWidget {
                           context.profileProvider.storeAddress();
                         }
                       },
-                      child: const Text('Update Address',
-                          style: TextStyle(fontSize: 18)),
+                      child: const Text(
+                        'Update Address',
+                        style: TextStyle(fontSize: 18),
+                      ),
                     ),
                   ),
                 ],
