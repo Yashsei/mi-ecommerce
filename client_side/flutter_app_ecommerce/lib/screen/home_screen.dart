@@ -1,8 +1,5 @@
-import 'dart:async';
-import 'dart:io';
-
-import 'package:animations/animations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_app_ecommerce/utility/extensions.dart';
 
 import '../../../utility/app_data.dart';
 import '../../../widget/page_wrapper.dart';
@@ -41,6 +38,9 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Scaffold(
         bottomNavigationBar: NavigationBar(
           onDestinationSelected: (int index) {
+            if (index == 1) {
+              context.favoriteProvider.loadFavoriteItems();
+            }
             setState(() {
               newIndex = index;
             });
@@ -51,28 +51,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 (item) => NavigationDestination(
                   icon: item.icon,
                   label: item.title,
-                  selectedIcon: item.icon, // Use same icon for simplicity
+                  selectedIcon: item.icon,
                 ),
               )
               .toList(),
           labelBehavior: NavigationDestinationLabelBehavior.onlyShowSelected,
         ),
-        body: PageTransitionSwitcher(
-          duration: const Duration(milliseconds: 500),
-          transitionBuilder:
-              (
-                Widget child,
-                Animation<double> animation,
-                Animation<double> secondaryAnimation,
-              ) {
-                return FadeThroughTransition(
-                  animation: animation,
-                  secondaryAnimation: secondaryAnimation,
-                  child: child,
-                );
-              },
-          child: HomeScreen.screens[newIndex],
-        ),
+        body: IndexedStack(index: newIndex, children: HomeScreen.screens),
       ),
     );
   }
