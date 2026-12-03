@@ -1,7 +1,8 @@
 // If you want to test the app on your physical device then
 // open command prompt and run ipconfig, then copy the IP address
 // which looks something like this 192.168.0.XX and paste in MAIN_URL
-const SERVER_URL = 'http://192.168.100.111:3000';
+const SERVER_URL =
+    'https://differences-assessing-tires-arthritis.trycloudflare.com';
 const ONESIGNAL_APP_ID = 'pendiente';
 const CURRENCY_SYMBOL = "\$";
 

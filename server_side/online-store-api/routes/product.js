@@ -10,12 +10,46 @@ router.get(
   "/",
   asyncHandler(async (req, res) => {
     try {
+      if (req.query.page) {
+        const page = Math.max(1, parseInt(req.query.page) || 1);
+        const limit = Math.min(50, Math.max(1, parseInt(req.query.limit) || 10));
+        const skip = (page - 1) * limit;
+
+        const [products, totalItems] = await Promise.all([
+          Product.find()
+            .populate("proCategoryId", "id name")
+            .populate("proSubCategoryId", "id name")
+            .populate("proBrandId", "id name")
+            .populate("proVariantTypeId", "id type")
+            .populate("proVariantId", "id name")
+            .sort({ _id: -1 })
+            .skip(skip)
+            .limit(limit),
+          Product.countDocuments(),
+        ]);
+
+        const totalPages = Math.ceil(totalItems / limit);
+
+        return res.json({
+          success: true,
+          message: "Products retrieved successfully.",
+          data: products,
+          pagination: {
+            currentPage: page,
+            totalPages,
+            totalItems,
+            hasMore: page < totalPages,
+          },
+        });
+      }
+
       const products = await Product.find()
         .populate("proCategoryId", "id name")
         .populate("proSubCategoryId", "id name")
         .populate("proBrandId", "id name")
         .populate("proVariantTypeId", "id type")
         .populate("proVariantId", "id name");
+
       res.json({
         success: true,
         message: "Products retrieved successfully.",

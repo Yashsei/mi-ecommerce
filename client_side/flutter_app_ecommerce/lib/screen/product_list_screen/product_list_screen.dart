@@ -20,8 +20,31 @@ import 'components/category_selector.dart';
 import 'components/custom_app_bar.dart';
 import 'components/poster_section.dart';
 
-class ProductListScreen extends StatelessWidget {
+class ProductListScreen extends StatefulWidget {
   const ProductListScreen({super.key});
+
+  @override
+  State<ProductListScreen> createState() => _ProductListScreenState();
+}
+
+class _ProductListScreenState extends State<ProductListScreen> {
+  final ScrollController _scrollController = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(() {
+      if (_scrollController.position.pixels >=
+          _scrollController.position.maxScrollExtent - 200) {
+        context.dataProvider.getAllProducts();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -150,6 +173,7 @@ class ProductListScreen extends StatelessWidget {
       ),
       body: SafeArea(
         child: SingleChildScrollView(
+          controller: _scrollController,
           clipBehavior: Clip.none,
           padding: const EdgeInsets.all(20),
           child: Column(

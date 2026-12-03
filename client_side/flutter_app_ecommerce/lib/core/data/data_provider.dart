@@ -206,9 +206,33 @@ class DataProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<List<Product>> getAllProducts({bool showSnack = false}) async {
+  int _currentPage = 1;
+  bool _hasMore = true;
+  bool _isLoadingMore = false;
+  bool get isLoadingMore => _isLoadingMore;
+
+  Future<void> getAllProducts({
+    bool refresh = false,
+    bool showSnack = false,
+  }) async {
+    if (_isLoadingMore) return;
+
+    if (refresh) {
+      _currentPage = 1;
+      _hasMore = true;
+      _allProducts.clear();
+      _filteredProducts.clear();
+    }
+
+    if (!_hasMore) return;
+
+    _isLoadingMore = true;
+    notifyListeners();
+
     try {
-      Response response = await service.getItems(endpointUrl: 'products');
+      final response = await service.getItems(
+        endpointUrl: 'products?page=$_currentPage&limit=4',
+      );
 
       if (response.isOk) {
         ApiResponse<List<Product>> apiResponse =
@@ -218,24 +242,34 @@ class DataProvider extends ChangeNotifier {
                   (json as List).map((item) => Product.fromJson(item)).toList(),
             );
 
-        _allProducts = apiResponse.data ?? [];
-        _filteredProducts = List.from(_allProducts); // copy of _allProducts
+        if (apiResponse.success == true && apiResponse.data != null) {
+          _allProducts.addAll(apiResponse.data!);
+          _filteredProducts = List.from(_allProducts);
+          _hasMore = response.body['pagination']?['hasMore'] ?? false;
+          _currentPage++;
 
-        notifyListeners();
-
+          if (showSnack)
+            SnackBarHelper.showSuccessSnackBar(apiResponse.message);
+        } else {
+          if (showSnack) {
+            SnackBarHelper.showErrorSnackBar(
+              'Failed to load products: ${apiResponse.message}',
+            );
+          }
+        }
+      } else {
         if (showSnack) {
-          SnackBarHelper.showSuccessSnackBar(apiResponse.message);
+          SnackBarHelper.showErrorSnackBar(
+            'Error ${response.body?['message'] ?? response.statusText}',
+          );
         }
       }
     } catch (e) {
-      log(e.toString());
-      if (showSnack) {
-        SnackBarHelper.showErrorSnackBar(e.toString());
-      }
-      rethrow;
+      if (showSnack) SnackBarHelper.showErrorSnackBar(e.toString());
+    } finally {
+      _isLoadingMore = false;
+      notifyListeners();
     }
-
-    return _filteredProducts;
   }
 
   void filterProducts(String keyword) {
