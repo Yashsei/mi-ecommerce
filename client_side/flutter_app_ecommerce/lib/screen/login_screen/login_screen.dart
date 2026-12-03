@@ -121,9 +121,16 @@ class _LoginScreenState extends State<LoginScreen> {
               children: [
                 const SizedBox(height: 50),
 
-                const Icon(Icons.lock, size: 100, color: Colors.black87),
+                Transform.scale(
+                  scale: 1.8,
+                  child: Image.asset(
+                    'assets/images/LogoA.png',
+                    height: 200,
+                    fit: BoxFit.contain,
+                  ),
+                ),
 
-                const SizedBox(height: 50),
+                const SizedBox(height: 10),
 
                 Text(
                   'Welcome back, you\'ve been missed!',

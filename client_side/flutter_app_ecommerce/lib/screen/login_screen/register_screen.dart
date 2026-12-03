@@ -49,10 +49,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 // logo
-                const Icon(
-                  Icons.ac_unit_rounded,
-                  size: 100,
-                  color: Colors.black87,
+                Transform.scale(
+                  scale: 1.1,
+                  child: Image.asset(
+                    'assets/images/logoC.png',
+                    height: 200,
+                    fit: BoxFit.contain,
+                  ),
                 ),
 
                 const SizedBox(height: 25),

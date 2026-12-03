@@ -14,7 +14,8 @@ class SideMenu extends StatelessWidget {
       child: ListView(
         children: [
           DrawerHeader(
-            child: Image.asset("assets/images/logo.png"),
+            child: Transform.scale(
+                scale: 1.6, child: Image.asset("assets/images/LogoA.png")),
           ),
           DrawerListTile(
             title: "Dashboard",
